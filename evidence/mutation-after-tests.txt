@@ -1,0 +1,31 @@
+﻿=== 1. GET /api/bookings?owner=... filter (= -> !=) | exit=1 ===
+not ok 12 - GET /api/bookings?owner=... lọc đúng chủ sở hữu và sắp xếp theo date, startTime, id
+# tests 23
+# pass 22
+# fail 1
+
+=== 2. GET /api/rooms?date=... exclude cancelled (booked -> cancelled) | exit=1 ===
+not ok 11 - GET /api/rooms?date=... chỉ trả khung giờ booked và sắp xếp tăng dần theo startTime
+# tests 23
+# pass 22
+# fail 1
+
+=== 3. POST /api/bookings skipConflicts guard (!skipConflicts -> true) | exit=1 ===
+not ok 15 - POST /api/bookings lặp hằng tuần trùng một phần với skipConflicts=true chỉ tạo tuần trống chung seriesId
+# tests 23
+# pass 22
+# fail 1
+
+=== 4. PATCH cancel scope=following date >= ? -> date > ? | exit=1 ===
+not ok 19 - PATCH cancel scope=following giữ buổi trước, bỏ qua buổi đã hủy sẵn và chỉ hủy phần còn lại
+# tests 23
+# pass 22
+# fail 1
+
+=== 5. isBookingNotStarted startTime > -> >= | exit=1 ===
+not ok 22 - PATCH cancel lịch hôm nay đã bắt đầu (theo giờ máy chủ) bị từ chối 409
+# tests 23
+# pass 22
+# fail 1
+
+
